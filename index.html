@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KUCING KECIL // Studio Interaktif Anak Kucing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #121214;
+      --bg-surface: #18181B;
+      --bg-elevated: #222226;
+      --border-crisp: #2E2E34;
+      --text-primary: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --accent-orange: #FF6B00;
+      --accent-orange-hover: #FF852E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .swiss-grid-bg {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .btn-tactile {
+      transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-tactile:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#121214] text-[#F4F4F5]">
+
+  <!-- TOP HEADER BAR -->
+  <header class="w-full border-b border-[#2E2E34] bg-[#18181B]/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#FF6B00] flex items-center justify-center text-[#121214] font-extrabold text-sm shrink-0 shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C10.5 2 9.2 2.5 8.2 3.3L4.5 1.5C3.9 1.2 3.2 1.7 3.3 2.4L4.1 7.6C3.4 8.9 3 10.4 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 10.4 20.6 8.9 19.9 7.6L20.7 2.4C20.8 1.7 20.1 1.2 19.5 1.5L15.8 3.3C14.8 2.5 13.5 2 12 2ZM8.5 11C9.33 11 10 11.67 10 12.5C10 13.33 9.33 14 8.5 14C7.67 14 7 13.33 7 12.5C7 11.67 7.67 11 8.5 11ZM15.5 11C16.33 11 17 11.67 17 12.5C17 13.33 16.33 14 15.5 14C14.67 14 14 13.33 14 12.5C14 11.67 14.67 11 15.5 11ZM12 15.5C13.1 15.5 14 16.1 14 16.8C14 17.3 13.4 17.6 12.8 17.4C12.5 17.3 12.2 17.1 12 17.1C11.8 17.1 11.5 17.3 11.2 17.4C10.6 17.6 10 17.3 10 16.8C10 16.1 10.9 15.5 12 15.5Z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base truncate">KUCING KECIL</span>
+            <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[#222226] border border-[#2E2E34] text-[#FF6B00] uppercase shrink-0">Studio 3.0</span>
+          </div>
+          <p class="text-[11px] text-[#A1A1AA] hidden sm:block truncate">Elus, ajak main, pasang aksesoris & waspada cakaran!</p>
+        </div>
+      </div>
+
+      <!-- Editable Pet Name + Wipe Scratches + Audio Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="editNameBtn" type="button" title="Klik untuk ganti nama kucing" class="btn-tactile flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#222226] border border-[#2E2E34] hover:border-[#FF6B00]/60 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="catNameDisplay" class="font-semibold text-[#F4F4F5] max-w-[80px] sm:max-w-[120px] truncate">Mochi</span>
+          <svg class="w-3.5 h-3.5 text-[#A1A1AA]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+          </svg>
+        </button>
+
+        <button id="cleanScratchBtn" type="button" class="hidden btn-tactile items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#222226] border border-[#FF6B00]/60 text-[#FF6B00] hover:bg-[#FF6B00]/15 text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+          <span class="hidden sm:inline">Lap Cakaran</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="btn-tactile relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#222226] border border-[#2E2E34] hover:border-[#FF6B00] text-xs font-medium">
+          <span id="soundIconOn" class="text-[#FF6B00]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+          </span>
+          <span id="soundIconOff" class="hidden text-[#A1A1AA]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+            </svg>
+          </span>
+          <span id="soundLabel" class="font-mono-tech text-[11px] hidden sm:inline">SUARA ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BREED SWITCHER BAR -->
+    <div class="border-t border-[#2E2E34] bg-[#222226]/80">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar" id="breedBar">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE STAGE -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3">
+
+    <!-- TELEMETRY & PERSONALITY BAR -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-2.5 z-10">
+      <!-- Breed Info Card -->
+      <div class="md:col-span-5 bg-[#18181B] border border-[#2E2E34] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="breedTitle" class="text-sm sm:text-base font-bold text-[#F4F4F5] truncate">Kucing Oren</h1>
+            <span id="breedTraitBadge" class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30 whitespace-nowrap">Bar-Bar & Aktif</span>
+          </div>
+          <p id="breedDesc" class="text-xs text-[#A1A1AA] truncate mt-0.5">Penuh energi, suka loncat mengejar mainan, dan cepat akrab.</p>
+        </div>
+        <div class="shrink-0 px-2.5 py-1 rounded-lg bg-[#222226] border border-[#2E2E34] text-xs font-medium text-[#F4F4F5] flex items-center gap-1.5">
+          <span id="moodEmoji">😺</span>
+          <span id="moodText" class="hidden sm:inline">Senang</span>
+        </div>
+      </div>
+
+      <!-- Status Meters -->
+      <div class="md:col-span-7 bg-[#18181B] border border-[#2E2E34] rounded-xl px-3.5 py-2.5 grid grid-cols-3 gap-3 items-center">
+        <div>
+          <div class="flex justify-between items-center text-[11px] mb-1">
+            <span class="text-[#A1A1AA] font-medium">Senang</span>
+            <span id="statMoodVal" class="font-mono-tech font-bold text-[#F4F4F5]">78%</span>
+          </div>
+          <div class="w-full h-2 bg-[#121214] rounded-full overflow-hidden border border-[#2E2E34]">
+            <div id="statMoodBar" class="h-full bg-[#FF6B00] rounded-full transition-all duration-300" style="width: 78%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center text-[11px] mb-1">
+            <span class="text-[#A1A1AA] font-medium">Energi Main</span>
+            <span id="statEnergyVal" class="font-mono-tech font-bold text-[#F4F4F5]">85%</span>
+          </div>
+          <div class="w-full h-2 bg-[#121214] rounded-full overflow-hidden border border-[#2E2E34]">
+            <div id="statEnergyBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 85%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center text-[11px] mb-1">
+            <span class="text-[#A1A1AA] font-medium">Rasa Sayang</span>
+            <span id="statLoveVal" class="font-mono-tech font-bold text-[#F4F4F5]">62%</span>
+          </div>
+          <div class="w-full h-2 bg-[#121214] rounded-full overflow-hidden border border-[#2E2E34]">
+            <div id="statLoveBar" class="h-full bg-rose-400 rounded-full transition-all duration-300" style="width: 62%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CANVAS ARENA -->
+    <section class="relative flex-1 min-h-[370px] sm:min-h-[440px] lg:min-h-[490px] w-full bg-[#18181B] border border-[#2E2E34] rounded-2xl overflow-hidden shadow-2xl swiss-grid-bg" id="stageContainer">
+      <!-- Top-Left Hint Pill (Non-blocking) -->
+      <div class="absolute top-3 left-3 z-20 pointer-events-none max-w-[62%] sm:max-w-md">
+        <span id="activeToolHint" class="inline-block px-2.5 py-1 rounded-lg bg-[#121214]/90 backdrop-blur border border-[#2E2E34] text-[11px] text-[#F4F4F5] font-medium shadow leading-snug">
+          ✋ Usap kepala atau dagu kucing untuk mengelus & mendengar dengkuran
+        </span>
+      </div>
+
+      <!-- Top-Right Quick Action Badges (High z-index & explicit pointer-events) -->
+      <div class="absolute top-3 right-3 z-30 pointer-events-auto flex items-center gap-1.5">
+        <button id="accessoryDrawerBtn" type="button" class="btn-tactile px-2.5 py-1.5 rounded-lg bg-[#121214]/95 hover:bg-[#222226] border border-[#2E2E34] hover:border-[#FF6B00] text-xs font-semibold text-[#F4F4F5] flex items-center gap-1.5 shadow-lg">
+          <span>🎀</span>
+          <span>Aksesoris</span>
+          <span id="activeAccCountBadge" class="hidden font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[#FF6B00] text-[#121214] font-bold">0</span>
+        </button>
+
+        <button id="treatBtn" type="button" class="btn-tactile px-2.5 py-1.5 rounded-lg bg-[#121214]/95 hover:bg-[#222226] border border-[#2E2E34] hover:border-[#FF6B00] text-xs font-semibold text-[#F4F4F5] flex items-center gap-1.5 shadow-lg">
+          <span>🐟</span>
+          <span class="hidden sm:inline">Beri Snack</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Floating Accessory Wardrobe Panel -->
+      <div id="accessoryPanel" class="hidden absolute top-14 right-3 z-30 pointer-events-auto w-[275px] sm:w-[315px] bg-[#121214]/95 backdrop-blur-md border border-[#2E2E34] rounded-2xl p-3 shadow-2xl">
+        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#2E2E34]">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🎀</span>
+            <span class="text-xs font-bold text-[#F4F4F5] tracking-tight">Lemari Aksesoris</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="clearAccessoriesBtn" type="button" class="text-[11px] font-medium text-[#A1A1AA] hover:text-[#FF6B00] px-1.5 py-0.5 rounded transition-colors">
+              Lepas Semua
+            </button>
+            <button id="closeAccessoryPanelBtn" type="button" class="w-6 h-6 rounded-lg bg-[#222226] hover:bg-[#2E2E34] text-[#A1A1AA] hover:text-[#F4F4F5] flex items-center justify-center text-xs">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="grid grid-cols-3 gap-1 mb-2.5 bg-[#18181B] p-1 rounded-xl border border-[#2E2E34]">
+          <button type="button" data-acc-tab="all" class="acc-tab-btn py-1 rounded-lg text-[11px] font-semibold bg-[#FF6B00] text-[#121214]">Semua</button>
+          <button type="button" data-acc-tab="head" class="acc-tab-btn py-1 rounded-lg text-[11px] font-semibold text-[#A1A1AA] hover:text-[#F4F4F5]">Kepala & Mata</button>
+          <button type="button" data-acc-tab="neck" class="acc-tab-btn py-1 rounded-lg text-[11px] font-semibold text-[#A1A1AA] hover:text-[#F4F4F5]">Leher</button>
+        </div>
+
+        <!-- Accessory Items Grid -->
+        <div id="accessoryGrid" class="grid grid-cols-2 gap-1.5 max-h-[240px] overflow-y-auto pr-0.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Main Simulation Canvas -->
+      <canvas id="kittenCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none relative z-10"></canvas>
+
+      <!-- Floating Toast Feedback inside Arena -->
+      <div id="arenaToast" class="pointer-events-none opacity-0 transition-opacity duration-300 absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-[#121214]/95 border border-[#FF6B00]/60 text-xs font-medium text-[#F4F4F5] shadow-lg whitespace-nowrap">
+        Purrrr... nyaman sekali!
+      </div>
+    </section>
+
+    <!-- BOTTOM INTERACTION & TOY DOCK -->
+    <section class="bg-[#18181B] border border-[#2E2E34] rounded-2xl p-2.5 sm:p-3 z-20">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        
+        <!-- Tool / Toy Selector Buttons -->
+        <div class="grid grid-cols-5 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 flex-1" id="toolDock">
+          <button type="button" data-tool="hand" class="tool-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border text-xs font-semibold bg-[#FF6B00] text-[#121214] border-[#FF6B00]">
+            <span class="text-base sm:text-sm">✋</span>
+            <span class="text-[11px] sm:text-xs">Elus</span>
+          </button>
+
+          <button type="button" data-tool="feather" class="tool-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border text-xs font-semibold bg-[#222226] text-[#F4F4F5] border-[#2E2E34] hover:border-[#FF6B00]/60">
+            <span class="text-base sm:text-sm">🪶</span>
+            <span class="text-[11px] sm:text-xs">Bulu Main</span>
+          </button>
+
+          <button type="button" data-tool="laser" class="tool-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border text-xs font-semibold bg-[#222226] text-[#F4F4F5] border-[#2E2E34] hover:border-[#FF6B00]/60">
+            <span class="text-base sm:text-sm">🔴</span>
+            <span class="text-[11px] sm:text-xs">Laser</span>
+          </button>
+
+          <button type="button" data-tool="yarn" class="tool-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border text-xs font-semibold bg-[#222226] text-[#F4F4F5] border-[#2E2E34] hover:border-[#FF6B00]/60">
+            <span class="text-base sm:text-sm">🧶</span>
+            <span class="text-[11px] sm:text-xs">Benang</span>
+          </button>
+
+          <button type="button" data-tool="scratch" class="tool-btn btn-tactile flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border text-xs font-semibold bg-[#222226] text-[#F4F4F5] border-[#2E2E34] hover:border-[#FF6B00]/60">
+            <span class="text-base sm:text-sm">📦</span>
+            <span class="text-[11px] sm:text-xs">Garukan</span>
+          </button>
+        </div>
+
+        <!-- Instant Vocal & Scratch Action Triggers -->
+        <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-[#2E2E34]">
+          <button id="meowActionBtn" type="button" class="btn-tactile flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#222226] hover:bg-[#2A2A2F] border border-[#2E2E34] hover:border-[#FF6B00] text-xs font-bold text-[#F4F4F5]">
+            <span class="text-base">🔊</span>
+            <span>Meong!</span>
+          </button>
+
+          <button id="scratchActionBtn" type="button" class="btn-tactile flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#222226] hover:bg-[#2A2A2F] border border-[#2E2E34] hover:border-[#FF6B00] text-xs font-bold text-[#FF6B00]">
+            <span class="text-base">🐾</span>
+            <span>Cakar!</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM MODAL FOR RENAMING KITTEN -->
+  <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-[#18181B] border border-[#2E2E34] rounded-2xl p-5 shadow-2xl">
+      <h2 class="text-base font-bold text-[#F4F4F5]">Beri Nama Anak Kucing</h2>
+      <p class="text-xs text-[#A1A1AA] mt-1">Pilih nama panggilan kesayangan untuk kucingmu.</p>
+      
+      <input id="nameInput" type="text" maxlength="18" placeholder="Contoh: Mochi, Cimol, Oyen..." class="mt-3 w-full px-3.5 py-2.5 rounded-xl bg-[#121214] border border-[#2E2E34] focus:border-[#FF6B00] focus:outline-none text-sm text-[#F4F4F5] font-medium" />
+      
+      <div class="flex flex-wrap gap-1.5 mt-2.5">
+        <button type="button" class="preset-name px-2.5 py-1 rounded-md bg-[#222226] hover:bg-[#2E2E34] border border-[#2E2E34] text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5]">Mochi</button>
+        <button type="button" class="preset-name px-2.5 py-1 rounded-md bg-[#222226] hover:bg-[#2E2E34] border border-[#2E2E34] text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5]">Oyen</button>
+        <button type="button" class="preset-name px-2.5 py-1 rounded-md bg-[#222226] hover:bg-[#2E2E34] border border-[#2E2E34] text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5]">Cimol</button>
+        <button type="button" class="preset-name px-2.5 py-1 rounded-md bg-[#222226] hover:bg-[#2E2E34] border border-[#2E2E34] text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5]">Snowy</button>
+        <button type="button" class="preset-name px-2.5 py-1 rounded-md bg-[#222226] hover:bg-[#2E2E34] border border-[#2E2E34] text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5]">Boba</button>
+      </div>
+
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="cancelNameBtn" type="button" class="btn-tactile px-3.5 py-2 rounded-xl bg-[#222226] border border-[#2E2E34] text-xs font-semibold text-[#A1A1AA] hover:text-[#F4F4F5]">Batal</button>
+        <button id="saveNameBtn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-[#FF6B00] text-[#121214] text-xs font-bold">Simpan Nama</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. BREED CATALOG & ACCESSORY DEFINITIONS
+      // ==========================================
+      const BREEDS = [
+        {
+          id: 'oren',
+          name: 'Kucing Oren',
+          trait: 'Bar-Bar & Aktif',
+          desc: 'Penuh energi, suka loncat mengejar mainan, dan sangat ekspresif saat dielus.',
+          baseColor: '#F58220',
+          secondaryColor: '#D95D00',
+          bellyColor: '#FFD6A5',
+          earInner: '#FF9E9E',
+          noseColor: '#FF7B7B',
+          eyeColorL: '#FACC15',
+          eyeColorR: '#FACC15',
+          pattern: 'tabby',
+          furLength: 'short',
+          bodyType: 'normal',
+          cheekChub: 1.0,
+          energyBias: 1.25,
+          sassBias: 1.15
+        },
+        {
+          id: 'oren_putih',
+          name: 'Oren Mix Putih',
+          trait: 'Manja & Ceria',
+          desc: 'Pola belang oren dan putih bersih di dada serta kaki. Suka mendengkur keras!',
+          baseColor: '#F97316',
+          secondaryColor: '#EA580C',
+          bellyColor: '#FFFFFF',
+          earInner: '#FDA4AF',
+          noseColor: '#FB7185',
+          eyeColorL: '#84CC16',
+          eyeColorR: '#84CC16',
+          pattern: 'bicolor_orange',
+          furLength: 'short',
+          bodyType: 'normal',
+          cheekChub: 1.05,
+          energyBias: 1.1,
+          sassBias: 0.9
+        },
+        {
+          id: 'hitam',
+          name: 'Kucing Hitam',
+          trait: 'Misterius & Lincah',
+          desc: 'Bulu hitam legam mengilap dengan mata kuning keemasan. Refleks cakarnya cepat!',
+          baseColor: '#1E1E24',
+          secondaryColor: '#121216',
+          bellyColor: '#27272F',
+          earInner: '#52525B',
+          noseColor: '#3F3F46',
+          eyeColorL: '#FBBF24',
+          eyeColorR: '#FBBF24',
+          pattern: 'solid',
+          furLength: 'short',
+          bodyType: 'sleek',
+          cheekChub: 0.95,
+          energyBias: 1.2,
+          sassBias: 1.1
+        },
+        {
+          id: 'himalaya',
+          name: 'Himalaya',
+          trait: 'Kalem & Menggemaskan',
+          desc: 'Bulu krem tebal lembut dengan colorpoint cokelat tua dan mata biru safir.',
+          baseColor: '#F5EFE6',
+          secondaryColor: '#4A3525',
+          bellyColor: '#FFFBF5',
+          earInner: '#8D6E63',
+          noseColor: '#3E2723',
+          eyeColorL: '#38BDF8',
+          eyeColorR: '#38BDF8',
+          pattern: 'colorpoint',
+          furLength: 'fluffy',
+          bodyType: 'chubby',
+          cheekChub: 1.22,
+          energyBias: 0.85,
+          sassBias: 0.85
+        },
+        {
+          id: 'anggora',
+          name: 'Anggora',
+          trait: 'Anggun & Bulu Lebat',
+          desc: 'Bulu putih bersih panjang mengembang dengan ekor lebat dan mata heterochromia.',
+          baseColor: '#F8FAFC',
+          secondaryColor: '#E2E8F0',
+          bellyColor: '#FFFFFF',
+          earInner: '#FBCFE8',
+          noseColor: '#F472B6',
+          eyeColorL: '#38BDF8',
+          eyeColorR: '#FBBF24',
+          pattern: 'solid',
+          furLength: 'fluffy',
+          bodyType: 'normal',
+          cheekChub: 1.05,
+          energyBias: 1.0,
+          sassBias: 1.2
+        },
+        {
+          id: 'shorthair',
+          name: 'British Shorthair',
+          trait: 'Pipi Chubby & Santuy',
+          desc: 'Bulu abu-abu biru padat seperti boneka beludru dengan pipi tembam yang menggemaskan.',
+          baseColor: '#64748B',
+          secondaryColor: '#475569',
+          bellyColor: '#94A3B8',
+          earInner: '#94A3B8',
+          noseColor: '#334155',
+          eyeColorL: '#F59E0B',
+          eyeColorR: '#F59E0B',
+          pattern: 'solid',
+          furLength: 'plush',
+          bodyType: 'chubby',
+          cheekChub: 1.32,
+          energyBias: 0.8,
+          sassBias: 0.95
+        },
+        {
+          id: 'munchkin',
+          name: 'Munchkin',
+          trait: 'Kaki Pendek & Lincah',
+          desc: 'Si mungil berkaki pendek menggemaskan yang jalannya membal-membal lucu.',
+          baseColor: '#D97706',
+          secondaryColor: '#92400E',
+          bellyColor: '#FEF3C7',
+          earInner: '#FDA4AF',
+          noseColor: '#FB7185',
+          eyeColorL: '#10B981',
+          eyeColorR: '#10B981',
+          pattern: 'bicolor_tabby',
+          furLength: 'short',
+          bodyType: 'munchkin',
+          cheekChub: 1.15,
+          energyBias: 1.15,
+          sassBias: 0.9
+        },
+        {
+          id: 'calico',
+          name: 'Belang Tiga (Calico)',
+          trait: 'Sassy & Ekspresif',
+          desc: 'Perpaduan corak putih, hitam, dan oren. Suka dielus kepala tapi sensitif di perut!',
+          baseColor: '#FAFAFA',
+          secondaryColor: '#1F2937',
+          tertiaryColor: '#F97316',
+          bellyColor: '#FFFFFF',
+          earInner: '#FDA4AF',
+          noseColor: '#F472B6',
+          eyeColorL: '#22C55E',
+          eyeColorR: '#22C55E',
+          pattern: 'calico',
+          furLength: 'short',
+          bodyType: 'normal',
+          cheekChub: 1.05,
+          energyBias: 1.1,
+          sassBias: 1.3
+        },
+        {
+          id: 'tuxedo',
+          name: 'Kucing Tuxedo',
+          trait: 'Rapi & Cerdas',
+          desc: 'Berjas hitam elegan dengan dada putih bersih serta kaos kaki putih.',
+          baseColor: '#18181B',
+          secondaryColor: '#09090B',
+          bellyColor: '#FFFFFF',
+          earInner: '#71717A',
+          noseColor: '#F472B6',
+          eyeColorL: '#A3E635',
+          eyeColorR: '#A3E635',
+          pattern: 'tuxedo',
+          furLength: 'short',
+          bodyType: 'sleek',
+          cheekChub: 1.0,
+          energyBias: 1.15,
+          sassBias: 1.0
+        }
+      ];
+
+      const ACCESSORIES = [
+        { id: 'bell_collar', name: 'Kalung Lonceng', icon: '🔔', slot: 'neck', desc: 'Bunyi krincing saat gerak' },
+        { id: 'red_bow', name: 'Pita Merah', icon: '🎀', slot: 'neck', desc: 'Dasi pita klasik imut' },
+        { id: 'scarf', name: 'Syal Rajut', icon: '🧣', slot: 'neck', desc: 'Syal hangat musim hujan' },
+        { id: 'bandana', name: 'Bandana Petualang', icon: '🔺', slot: 'neck', desc: 'Gaya kucing pemberani' },
+        { id: 'crown', name: 'Mahkota Kecil', icon: '👑', slot: 'head', desc: 'Yang Mulia Majikan' },
+        { id: 'chef_hat', name: 'Topi Koki', icon: '👨‍🍳', slot: 'head', desc: 'Chef spesialis ikan' },
+        { id: 'witch_hat', name: 'Topi Penyihir', icon: '🧙', slot: 'head', desc: 'Penyihir cilik misterius' },
+        { id: 'cowboy_hat', name: 'Topi Koboi', icon: '🤠', slot: 'head', desc: 'Sheriff ruang tamu' },
+        { id: 'cool_glasses', name: 'Kacamata Hitam', icon: '🕶️', slot: 'eyes', desc: 'Mode kucing paling kece' }
+      ];
+
+      // ==========================================
+      // 2. SAFE WEB AUDIO API SYNTHESIZER
+      // ==========================================
+      class KittenAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          this.purrNodes = null;
+          this.isPurring = false;
+        }
+
+        init() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) {
+                this.ctx = new AudioCtx();
+              }
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          } catch (err) {
+            // Silently ignore if browser blocks audio context prior to gesture
+          }
+        }
+
+        toggle() {
+          this.enabled = !this.enabled;
+          if (!this.enabled) {
+            this.stopPurr();
+          } else {
+            this.init();
+          }
+          return this.enabled;
+        }
+
+        playMeow(type = 'happy') {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx || this.ctx.state !== 'running') return;
+
+          try {
+            const now = this.ctx.currentTime;
+            const osc1 = this.ctx.createOscillator();
+            const osc2 = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+
+            let duration = 0.44;
+            let fStart = 520, fPeak = 790, fEnd = 430;
+
+            if (type === 'chirp') {
+              duration = 0.24;
+              fStart = 610; fPeak = 960; fEnd = 720;
+            } else if (type === 'demanding') {
+              duration = 0.62;
+              fStart = 480; fPeak = 830; fEnd = 360;
+            } else if (type === 'squeak') {
+              duration = 0.22;
+              fStart = 760; fPeak = 1120; fEnd = 840;
+            } else if (type === 'annoyed') {
+              duration = 0.34;
+              fStart = 420; fPeak = 510; fEnd = 280;
+            } else {
+              const jitter = (Math.random() - 0.5) * 70;
+              fStart += jitter;
+              fPeak += jitter;
+              fEnd += jitter;
+            }
+
+            osc1.type = 'sawtooth';
+            osc2.type = 'triangle';
+
+            osc1.frequency.setValueAtTime(fStart, now);
+            osc1.frequency.exponentialRampToValueAtTime(fPeak, now + duration * 0.35);
+            osc1.frequency.exponentialRampToValueAtTime(fEnd, now + duration);
+
+            osc2.frequency.setValueAtTime(fStart * 1.006, now);
+            osc2.frequency.exponentialRampToValueAtTime(fPeak * 1.006, now + duration * 0.35);
+            osc2.frequency.exponentialRampToValueAtTime(fEnd * 1.006, now + duration);
+
+            filter.type = 'bandpass';
+            filter.Q.value = 3.2;
+            filter.frequency.setValueAtTime(700, now);
+            filter.frequency.exponentialRampToValueAtTime(1650, now + duration * 0.3);
+            filter.frequency.exponentialRampToValueAtTime(850, now + duration);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.20, now + duration * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.13, now + duration * 0.65);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.03);
+            osc2.stop(now + duration + 0.03);
+          } catch (e) {}
+        }
+
+        startPurr() {
+          if (!this.enabled || this.isPurring) return;
+          this.init();
+          if (!this.ctx || this.ctx.state !== 'running') return;
+
+          try {
+            this.isPurring = true;
+            const now = this.ctx.currentTime;
+
+            const carrier = this.ctx.createOscillator();
+            const lfo = this.ctx.createOscillator();
+            const lfoGain = this.ctx.createGain();
+            const filter = this.ctx.createBiquadFilter();
+            const masterGain = this.ctx.createGain();
+
+            carrier.type = 'sawtooth';
+            carrier.frequency.setValueAtTime(27, now);
+
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(2.2, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(140, now);
+
+            lfoGain.gain.setValueAtTime(0.045, now);
+            masterGain.gain.setValueAtTime(0.001, now);
+            masterGain.gain.linearRampToValueAtTime(0.13, now + 0.3);
+
+            lfo.connect(lfoGain);
+            lfoGain.connect(masterGain.gain);
+
+            carrier.connect(filter);
+            filter.connect(masterGain);
+            masterGain.connect(this.ctx.destination);
+
+            carrier.start(now);
+            lfo.start(now);
+
+            this.purrNodes = { carrier, lfo, masterGain };
+          } catch (e) {
+            this.isPurring = false;
+          }
+        }
+
+        stopPurr() {
+          if (!this.isPurring || !this.purrNodes || !this.ctx) return;
+          const { carrier, lfo, masterGain } = this.purrNodes;
+          try {
+            const now = this.ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.2);
+            setTimeout(() => {
+              try {
+                carrier.stop();
+                lfo.stop();
+              } catch (e) {}
+            }, 220);
+          } catch (e) {}
+          this.purrNodes = null;
+          this.isPurring = false;
+        }
+
+        playScratch() {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx || this.ctx.state !== 'running') return;
+
+          try {
+            const now = this.ctx.currentTime;
+            const duration = 0.16;
+            const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+            }
+
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(2400 + Math.random() * 800, now);
+            filter.Q.value = 2.5;
+
+            const gain = this.ctx.createGain();
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            noise.start(now);
+          } catch (e) {}
+        }
+
+        playBellJingle() {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx || this.ctx.state !== 'running') return;
+
+          try {
+            const now = this.ctx.currentTime;
+            const freqs = [2637, 3520, 4698];
+
+            freqs.forEach((f, idx) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f + (Math.random() - 0.5) * 40, now + idx * 0.015);
+
+              gain.gain.setValueAtTime(0.0001, now + idx * 0.015);
+              gain.gain.linearRampToValueAtTime(0.042 / (idx + 1), now + idx * 0.015 + 0.01);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.015 + 0.26);
+
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now + idx * 0.015);
+              osc.stop(now + idx * 0.015 + 0.28);
+            });
+          } catch (e) {}
+        }
+      }
+
+      const audio = new KittenAudioEngine();
+
+      // ==========================================
+      // 3. APPLICATION STATE & SAFE STORAGE
+      // ==========================================
+      let savedName = 'Mochi';
+      try {
+        savedName = localStorage.getItem('kucing_kecil_name') || 'Mochi';
+      } catch (e) {}
+
+      const state = {
+        breed: BREEDS[0],
+        catName: savedName,
+        tool: 'hand',
+        equipped: {
+          head: null,
+          eyes: null,
+          neck: null
+        },
+        accTab: 'all',
+        bellCooldown: 0,
+        stageW: 600,
+        stageH: 420,
+        stats: {
+          mood: 78,
+          energy: 85,
+          love: 62
+        },
+        pointer: {
+          x: 300,
+          y: 200,
+          prevX: 300,
+          prevY: 200,
+          isDown: false,
+          active: false,
+          speed: 0
+        },
+        kitten: {
+          x: 0,
+          y: 0,
+          targetX: 0,
+          targetY: 0,
+          scale: 1,
+          facing: 1,
+          breathPhase: 0,
+          tailPhase: 0,
+          walkPhase: 0,
+          blinkTimer: 2.5,
+          isBlinking: false,
+          earTwitchL: 0,
+          earTwitchR: 0,
+          headLeanX: 0,
+          headLeanY: 0,
+          eyeState: 'normal',
+          mouthState: 'closed',
+          mouthTimer: 0,
+          blushAlpha: 0,
+          pounceState: 'idle',
+          pounceTimer: 0,
+          bellyRubCounter: 0,
+          pettingIntensity: 0
+        },
+        yarn: {
+          x: 160,
+          y: 260,
+          vx: 150,
+          vy: -90,
+          radius: 23,
+          angle: 0
+        },
+        scratchPost: {
+          x: 450,
+          y: 280,
+          wear: 0,
+          shake: 0
+        },
+        scratches: [],
+        particles: []
+      };
+
+      // ==========================================
+      // 4. DOM REFERENCES & UI CONTROLS
+      // ==========================================
+      const canvas = document.getElementById('kittenCanvas');
+      const ctx = canvas.getContext('2d');
+      const stageContainer = document.getElementById('stageContainer');
+      const breedBar = document.getElementById('breedBar');
+      const arenaToast = document.getElementById('arenaToast');
+      const cleanScratchBtn = document.getElementById('cleanScratchBtn');
+      const accessoryPanel = document.getElementById('accessoryPanel');
+      const accessoryGrid = document.getElementById('accessoryGrid');
+      const activeAccCountBadge = document.getElementById('activeAccCountBadge');
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        if (!arenaToast) return;
+        arenaToast.textContent = msg;
+        arenaToast.style.opacity = '1';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          arenaToast.style.opacity = '0';
+        }, 2100);
+      }
+
+      function updateStatsUI() {
+        state.stats.mood = Math.max(0, Math.min(100, state.stats.mood));
+        state.stats.energy = Math.max(0, Math.min(100, state.stats.energy));
+        state.stats.love = Math.max(0, Math.min(100, state.stats.love));
+
+        const m = Math.round(state.stats.mood);
+        const e = Math.round(state.stats.energy);
+        const l = Math.round(state.stats.love);
+
+        document.getElementById('statMoodVal').textContent = `${m}%`;
+        document.getElementById('statMoodBar').style.width = `${m}%`;
+
+        document.getElementById('statEnergyVal').textContent = `${e}%`;
+        document.getElementById('statEnergyBar').style.width = `${e}%`;
+
+        document.getElementById('statLoveVal').textContent = `${l}%`;
+        document.getElementById('statLoveBar').style.width = `${l}%`;
+
+        const moodEmoji = document.getElementById('moodEmoji');
+        const moodText = document.getElementById('moodText');
+        if (state.kitten.eyeState === 'annoyed') {
+          moodEmoji.textContent = '😾';
+          moodText.textContent = 'Gemas / Kesal';
+        } else if (state.kitten.pettingIntensity > 0.3) {
+          moodEmoji.textContent = '😻';
+          moodText.textContent = 'Mendengkur';
+        } else if (state.kitten.pounceState !== 'idle') {
+          moodEmoji.textContent = '😼';
+          moodText.textContent = 'Mode Berburu';
+        } else if (m >= 75) {
+          moodEmoji.textContent = '😺';
+          moodText.textContent = 'Senang';
+        } else {
+          moodEmoji.textContent = '🐱';
+          moodText.textContent = 'Santai';
+        }
+      }
+
+      function renderBreedBar() {
+        breedBar.innerHTML = '';
+        BREEDS.forEach((b) => {
+          const isActive = b.id === state.breed.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn-tactile shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+            isActive
+              ? 'bg-[#FF6B00] text-[#121214] border-[#FF6B00]'
+              : 'bg-[#18181B] text-[#F4F4F5] border-[#2E2E34] hover:border-[#FF6B00]/60'
+          }`;
+
+          const swatch = document.createElement('span');
+          swatch.className = 'w-3 h-3 rounded-full border border-black/30 shrink-0';
+          swatch.style.background =
+            b.pattern === 'calico'
+              ? 'linear-gradient(135deg, #FFF 33%, #F97316 33% 66%, #1F2937 66%)'
+              : b.pattern === 'colorpoint'
+              ? 'radial-gradient(circle, #4A3525 40%, #F5EFE6 75%)'
+              : b.pattern === 'bicolor_orange' || b.pattern === 'tuxedo'
+              ? `linear-gradient(135deg, ${b.baseColor} 50%, #FFFFFF 50%)`
+              : b.baseColor;
+
+          const label = document.createElement('span');
+          label.textContent = b.name;
+
+          btn.appendChild(swatch);
+          btn.appendChild(label);
+
+          btn.addEventListener('click', () => {
+            audio.init();
+            selectBreed(b, true);
+          });
+
+          breedBar.appendChild(btn);
+        });
+      }
+
+      function selectBreed(breed, playSound = true) {
+        state.breed = breed;
+        document.getElementById('breedTitle').textContent = breed.name;
+        document.getElementById('breedTraitBadge').textContent = breed.trait;
+        document.getElementById('breedDesc').textContent = breed.desc;
+
+        state.kitten.bellyRubCounter = 0;
+        state.kitten.eyeState = 'happy';
+        state.kitten.mouthState = 'meow';
+        state.kitten.mouthTimer = 0.45;
+
+        if (playSound) {
+          audio.playMeow('chirp');
+          spawnParticles(state.kitten.x, state.kitten.y - 40, 'sparkle', 9);
+          showToast(`${state.catName} (${breed.name}) siap bermain!`);
+        }
+        renderBreedBar();
+      }
+
+      // ==========================================
+      // 4B. ACCESSORY WARDROBE LOGIC
+      // ==========================================
+      function updateAccessoryBadge() {
+        const count = Object.values(state.equipped).filter(Boolean).length;
+        if (count > 0) {
+          activeAccCountBadge.textContent = String(count);
+          activeAccCountBadge.classList.remove('hidden');
+        } else {
+          activeAccCountBadge.classList.add('hidden');
+        }
+      }
+
+      function renderAccessoryGrid() {
+        accessoryGrid.innerHTML = '';
+        const filtered = ACCESSORIES.filter((item) => {
+          if (state.accTab === 'all') return true;
+          if (state.accTab === 'head') return item.slot === 'head' || item.slot === 'eyes';
+          if (state.accTab === 'neck') return item.slot === 'neck';
+          return true;
+        });
+
+        filtered.forEach((acc) => {
+          const isEquipped = state.equipped[acc.slot] === acc.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn-tactile text-left p-2 rounded-xl border transition-all flex items-start gap-2 ${
+            isEquipped
+              ? 'bg-[#FF6B00]/15 border-[#FF6B00] text-[#F4F4F5]'
+              : 'bg-[#18181B] border-[#2E2E34] hover:border-[#FF6B00]/50 text-[#F4F4F5]'
+          }`;
+
+          btn.innerHTML = `
+            <span class="text-lg leading-none mt-0.5 shrink-0">${acc.icon}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold truncate">${acc.name}</span>
+                ${isEquipped ? '<span class="w-1.5 h-1.5 rounded-full bg-[#FF6B00] shrink-0"></span>' : ''}
+              </div>
+              <p class="text-[10px] text-[#A1A1AA] truncate mt-0.5">${acc.desc}</p>
+            </div>
+          `;
+
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            audio.init();
+            toggleAccessory(acc);
+          });
+
+          accessoryGrid.appendChild(btn);
+        });
+      }
+
+      function toggleAccessory(acc) {
+        if (state.equipped[acc.slot] === acc.id) {
+          state.equipped[acc.slot] = null;
+          showToast(`${acc.name} dilepas dari ${state.catName}`);
+        } else {
+          state.equipped[acc.slot] = acc.id;
+          state.kitten.eyeState = 'happy';
+          state.kitten.earTwitchL = 1;
+          state.kitten.earTwitchR = 1;
+          spawnParticles(state.kitten.x, state.kitten.y - 45, 'sparkle', 7);
+          if (acc.id === 'bell_collar') {
+            audio.playBellJingle();
+          } else {
+            audio.playMeow('chirp');
+          }
+          state.stats.love += 2;
+          updateStatsUI();
+          showToast(`${state.catName} memakai ${acc.name}!`);
+        }
+        updateAccessoryBadge();
+        renderAccessoryGrid();
+      }
+
+      document.getElementById('accessoryDrawerBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        audio.init();
+        const isHidden = accessoryPanel.classList.contains('hidden');
+        if (isHidden) {
+          accessoryPanel.classList.remove('hidden');
+          renderAccessoryGrid();
+        } else {
+          accessoryPanel.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('closeAccessoryPanelBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        accessoryPanel.classList.add('hidden');
+      });
+
+      document.getElementById('clearAccessoriesBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.equipped.head = null;
+        state.equipped.eyes = null;
+        state.equipped.neck = null;
+        updateAccessoryBadge();
+        renderAccessoryGrid();
+        showToast('Semua aksesoris dilepas');
+      });
+
+      document.querySelectorAll('.acc-tab-btn').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.accTab = tabBtn.dataset.accTab;
+          document.querySelectorAll('.acc-tab-btn').forEach((b) => {
+            b.classList.remove('bg-[#FF6B00]', 'text-[#121214]');
+            b.classList.add('text-[#A1A1AA]');
+          });
+          tabBtn.classList.remove('text-[#A1A1AA]');
+          tabBtn.classList.add('bg-[#FF6B00]', 'text-[#121214]');
+          renderAccessoryGrid();
+        });
+      });
+
+      // Tool Switching
+      const toolHints = {
+        hand: '✋ Usap kepala atau dagu kucing untuk mengelus & mendengar dengkuran (hati-hati perutnya!)',
+        feather: '🪶 Gerakkan tongkat bulu di sekitar kucing agar dia mengendap dan menerkam!',
+        laser: '🔴 Arahkan titik laser merah di lantai untuk membuat kucing berlari mengejar!',
+        yarn: '🧶 Lempar atau geser bola benang agar ditendang dan dimainkan kucing!',
+        scratch: '📦 Ketuk atau gosok papan garukan kardus agar kucing mengasah cakarnya!'
+      };
+
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audio.init();
+          const tool = btn.dataset.tool;
+          state.tool = tool;
+
+          document.querySelectorAll('.tool-btn').forEach((b) => {
+            b.classList.remove('bg-[#FF6B00]', 'text-[#121214]', 'border-[#FF6B00]');
+            b.classList.add('bg-[#222226]', 'text-[#F4F4F5]', 'border-[#2E2E34]');
+          });
+          btn.classList.remove('bg-[#222226]', 'text-[#F4F4F5]', 'border-[#2E2E34]');
+          btn.classList.add('bg-[#FF6B00]', 'text-[#121214]', 'border-[#FF6B00]');
+
+          document.getElementById('activeToolHint').textContent = toolHints[tool];
+
+          if (tool === 'yarn') {
+            state.yarn.x = state.stageW * 0.25;
+            state.yarn.y = state.stageH * 0.62;
+            state.yarn.vx = 175;
+            state.yarn.vy = -120;
+          } else if (tool === 'scratch') {
+            state.scratchPost.x = Math.min(state.stageW - 85, Math.max(85, state.stageW * 0.76));
+            state.scratchPost.y = state.stageH * 0.68;
+            audio.playMeow('chirp');
+          }
+        });
+      });
+
+      // Action Buttons: Meong! & Cakar!
+      document.getElementById('meowActionBtn').addEventListener('click', () => {
+        audio.init();
+        const types = ['happy', 'chirp', 'demanding', 'squeak'];
+        const chosen = types[Math.floor(Math.random() * types.length)];
+        audio.playMeow(chosen);
+        state.kitten.mouthState = 'meow';
+        state.kitten.mouthTimer = 0.5;
+        state.kitten.earTwitchL = 1;
+        state.kitten.earTwitchR = 1;
+        state.stats.mood += 3;
+        spawnParticles(state.kitten.x, state.kitten.y - 75, 'note', 3);
+        updateStatsUI();
+      });
+
+      document.getElementById('scratchActionBtn').addEventListener('click', () => {
+        audio.init();
+        triggerScreenScratch();
+      });
+
+      document.getElementById('treatBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        audio.init();
+        audio.playMeow('chirp');
+        state.kitten.mouthState = 'blep';
+        state.kitten.mouthTimer = 1.2;
+        state.kitten.eyeState = 'happy';
+        state.stats.mood += 10;
+        state.stats.energy += 12;
+        state.stats.love += 8;
+        spawnParticles(state.kitten.x, state.kitten.y - 50, 'heart', 8);
+        showToast(`Nyam! ${state.catName} suka snack ikan!`);
+        updateStatsUI();
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        const isOn = audio.toggle();
+        document.getElementById('soundIconOn').classList.toggle('hidden', !isOn);
+        document.getElementById('soundIconOff').classList.toggle('hidden', isOn);
+        document.getElementById('soundLabel').textContent = isOn ? 'SUARA ON' : 'MUTE';
+        if (isOn) audio.playMeow('chirp');
+      });
+
+      cleanScratchBtn.addEventListener('click', () => {
+        state.scratches = [];
+        cleanScratchBtn.classList.add('hidden');
+        cleanScratchBtn.classList.remove('flex');
+        showToast('Layar kaca kembali bersih!');
+      });
+
+      // Rename Modal
+      const nameModal = document.getElementById('nameModal');
+      const nameInput = document.getElementById('nameInput');
+      document.getElementById('catNameDisplay').textContent = state.catName;
+
+      document.getElementById('editNameBtn').addEventListener('click', () => {
+        nameInput.value = state.catName;
+        nameModal.classList.remove('hidden');
+        nameModal.classList.add('flex');
+        nameInput.focus();
+      });
+
+      document.querySelectorAll('.preset-name').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          nameInput.value = btn.textContent;
+        });
+      });
+
+      document.getElementById('cancelNameBtn').addEventListener('click', () => {
+        nameModal.classList.add('hidden');
+        nameModal.classList.remove('flex');
+      });
+
+      document.getElementById('saveNameBtn').addEventListener('click', () => {
+        const val = nameInput.value.trim();
+        if (val) {
+          state.catName = val;
+          try {
+            localStorage.setItem('kucing_kecil_name', val);
+          } catch (e) {}
+          document.getElementById('catNameDisplay').textContent = val;
+          audio.playMeow('chirp');
+          showToast(`Halo, ${val}!`);
+        }
+        nameModal.classList.add('hidden');
+        nameModal.classList.remove('flex');
+      });
+
+      // ==========================================
+      // 5. CANVAS SIZING & POINTER EVENTS
+      // ==========================================
+      function resizeCanvas() {
+        const rect = stageContainer.getBoundingClientRect();
+        const w = Math.max(280, rect.width);
+        const h = Math.max(320, rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        state.stageW = w;
+        state.stageH = h;
+
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (state.kitten.x === 0 && state.kitten.y === 0) {
+          state.kitten.x = w * 0.5;
+          state.kitten.y = h * 0.62;
+          state.kitten.targetX = state.kitten.x;
+          state.kitten.targetY = state.kitten.y;
+          state.yarn.x = w * 0.25;
+          state.yarn.y = h * 0.68;
+          state.scratchPost.x = Math.min(w - 85, w * 0.76);
+          state.scratchPost.y = h * 0.68;
+        } else {
+          state.kitten.x = Math.max(85, Math.min(w - 85, state.kitten.x));
+          state.kitten.y = Math.max(120, Math.min(h - 65, state.kitten.y));
+          state.scratchPost.x = Math.min(w - 85, Math.max(85, w * 0.76));
+          state.scratchPost.y = h * 0.68;
+        }
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resizeCanvas());
+        ro.observe(stageContainer);
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches && e.touches.length > 0 ? e.touches[0] : null;
+        const clientX = touch ? touch.clientX : e.clientX;
+        const clientY = touch ? touch.clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function handlePointerDown(e) {
+        // Close accessory drawer if tapping directly on canvas arena
+        if (!accessoryPanel.classList.contains('hidden')) {
+          accessoryPanel.classList.add('hidden');
+        }
+
+        audio.init();
+        const pos = getCanvasCoords(e);
+        state.pointer.x = pos.x;
+        state.pointer.y = pos.y;
+        state.pointer.prevX = pos.x;
+        state.pointer.prevY = pos.y;
+        state.pointer.isDown = true;
+        state.pointer.active = true;
+
+        const k = state.kitten;
+        const headY = k.y - 52;
+        const distHead = Math.hypot(pos.x - k.x, pos.y - headY);
+
+        if (state.tool === 'hand' && distHead < 48) {
+          audio.playMeow('squeak');
+          k.mouthState = 'blep';
+          k.mouthTimer = 0.6;
+          k.eyeState = 'happy';
+          spawnParticles(k.x, headY - 15, 'heart', 3);
+          state.stats.love += 2;
+          updateStatsUI();
+        } else if (state.tool === 'yarn') {
+          const dYarn = Math.hypot(pos.x - state.yarn.x, pos.y - state.yarn.y);
+          if (dYarn < 58) {
+            state.yarn.vy = -260;
+            state.yarn.vx = (Math.random() - 0.5) * 320;
+          } else {
+            state.yarn.x = pos.x;
+            state.yarn.y = pos.y;
+            state.yarn.vy = -120;
+            state.yarn.vx = (k.x - pos.x) * 1.1;
+          }
+        } else if (state.tool === 'scratch') {
+          triggerCardboardScratch();
+        }
+      }
+
+      function handlePointerMove(e) {
+        const pos = getCanvasCoords(e);
+        state.pointer.prevX = state.pointer.x;
+        state.pointer.prevY = state.pointer.y;
+        state.pointer.x = pos.x;
+        state.pointer.y = pos.y;
+        state.pointer.active = true;
+
+        const dx = state.pointer.x - state.pointer.prevX;
+        const dy = state.pointer.y - state.pointer.prevY;
+        state.pointer.speed = Math.hypot(dx, dy);
+
+        if (state.pointer.isDown) {
+          if (state.tool === 'hand') {
+            processPetting(pos.x, pos.y, state.pointer.speed);
+          } else if (state.tool === 'yarn') {
+            const dYarn = Math.hypot(pos.x - state.yarn.x, pos.y - state.yarn.y);
+            if (dYarn < 65) {
+              state.yarn.x = pos.x;
+              state.yarn.y = pos.y;
+              state.yarn.vx = dx * 18;
+              state.yarn.vy = dy * 18;
+            }
+          } else if (state.tool === 'scratch') {
+            const dPost = Math.hypot(pos.x - state.scratchPost.x, pos.y - state.scratchPost.y);
+            if (dPost < 78 && state.pointer.speed > 3) {
+              triggerCardboardScratch();
+            }
+          }
+        }
+      }
+
+      function handlePointerUp() {
+        state.pointer.isDown = false;
+        state.pointer.speed = 0;
+        audio.stopPurr();
+      }
+
+      canvas.addEventListener('mousedown', handlePointerDown);
+      window.addEventListener('mousemove', handlePointerMove);
+      window.addEventListener('mouseup', handlePointerUp);
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.cancelable) e.preventDefault();
+        handlePointerDown(e);
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.cancelable) e.preventDefault();
+        handlePointerMove(e);
+      }, { passive: false });
+
+      window.addEventListener('touchend', handlePointerUp);
+
+      // ==========================================
+      // 6. CORE GAMEPLAY MECHANICS
+      // ==========================================
+      function processPetting(px, py, speed) {
+        const k = state.kitten;
+        const headX = k.x;
+        const headY = k.y - 52;
+        const bellyX = k.x;
+        const bellyY = k.y + 12;
+
+        const distHead = Math.hypot(px - headX, py - headY);
+        const distBelly = Math.hypot(px - bellyX, py - bellyY);
+
+        if (distHead < 64 && speed > 0.4) {
+          k.pettingIntensity = Math.min(1, k.pettingIntensity + 0.14);
+          k.eyeState = 'happy';
+          k.blushAlpha = Math.min(0.75, k.blushAlpha + 0.08);
+          k.headLeanX = Math.max(-12, Math.min(12, (px - headX) * 0.25));
+          k.headLeanY = Math.max(-8, Math.min(8, (py - headY) * 0.2));
+          k.bellyRubCounter = Math.max(0, k.bellyRubCounter - 0.5);
+
+          audio.startPurr();
+
+          if (Math.random() < 0.18) {
+            spawnParticles(headX + (Math.random() - 0.5) * 40, headY - 35, 'heart', 1);
+          }
+
+          state.stats.mood += 0.25;
+          state.stats.love += 0.3;
+          updateStatsUI();
+        } else if (distBelly < 52 && speed > 0.8) {
+          k.bellyRubCounter += 1 * state.breed.sassBias;
+          k.tailPhase += 0.35;
+
+          if (k.bellyRubCounter > 16) {
+            k.bellyRubCounter = 0;
+            audio.stopPurr();
+            triggerScreenScratch();
+            showToast(`Eits! ${state.catName} geli di perut & mencakar!`);
+          } else {
+            k.eyeState = 'wide';
+            if (Math.random() < 0.15) {
+              spawnParticles(bellyX, bellyY, 'sparkle', 1);
+            }
+          }
+        } else {
+          audio.stopPurr();
+        }
+      }
+
+      function triggerScreenScratch() {
+        const k = state.kitten;
+        const w = state.stageW;
+        const h = state.stageH;
+
+        k.pounceState = 'swipe';
+        k.pounceTimer = 0.45;
+        k.eyeState = 'annoyed';
+        k.mouthState = 'meow';
+        k.mouthTimer = 0.35;
+
+        audio.playMeow('annoyed');
+        audio.playScratch();
+
+        const cx = Math.max(70, Math.min(w - 70, k.x + (Math.random() - 0.5) * 140));
+        const cy = Math.max(70, Math.min(h - 70, k.y - 20 + (Math.random() - 0.5) * 90));
+        const angle = (Math.random() - 0.5) * 0.7 - 0.35;
+
+        state.scratches.push({
+          x: cx,
+          y: cy,
+          angle: angle,
+          alpha: 1.0,
+          length: 75 + Math.random() * 35
+        });
+
+        if (state.scratches.length > 8) {
+          state.scratches.shift();
+        }
+
+        cleanScratchBtn.classList.remove('hidden');
+        cleanScratchBtn.classList.add('flex');
+
+        state.stats.energy = Math.max(10, state.stats.energy - 4);
+        updateStatsUI();
+      }
+
+      function triggerCardboardScratch() {
+        const k = state.kitten;
+        const post = state.scratchPost;
+
+        k.targetX = post.x - 68;
+        k.targetY = post.y + 10;
+        k.facing = 1;
+        k.pounceState = 'swipe';
+        k.pounceTimer = 0.35;
+        k.eyeState = 'happy';
+
+        post.wear = Math.min(100, post.wear + 6);
+        post.shake = 1.0;
+
+        audio.playScratch();
+        spawnParticles(post.x - 15, post.y - 10, 'cardboard', 5);
+
+        state.stats.mood += 3;
+        state.stats.energy = Math.max(5, state.stats.energy - 2);
+        updateStatsUI();
+      }
+
+      function spawnParticles(x, y, type, count = 4) {
+        for (let i = 0; i < count; i++) {
+          state.particles.push({
+            x: x + (Math.random() - 0.5) * 24,
+            y: y + (Math.random() - 0.5) * 16,
+            vx: (Math.random() - 0.5) * 65,
+            vy: -45 - Math.random() * 65,
+            alpha: 1,
+            size: 7 + Math.random() * 6,
+            type: type,
+            rotation: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      // ==========================================
+      // 7. SIMULATION LOOP
+      // ==========================================
+      let lastTime = performance.now();
+
+      function updateSimulation(dt) {
+        const w = state.stageW;
+        const h = state.stageH;
+        const k = state.kitten;
+
+        k.breathPhase += dt * 2.6;
+        k.tailPhase += dt * (2.8 + k.pettingIntensity * 3.0);
+        k.pettingIntensity = Math.max(0, k.pettingIntensity - dt * 0.65);
+        k.blushAlpha = Math.max(0, k.blushAlpha - dt * 0.25);
+        k.headLeanX *= Math.pow(0.08, dt);
+        k.headLeanY *= Math.pow(0.08, dt);
+        state.bellCooldown = Math.max(0, state.bellCooldown - dt);
+
+        if (
+          state.equipped.neck === 'bell_collar' &&
+          state.bellCooldown <= 0 &&
+          (k.pounceState === 'swipe' || k.pounceState === 'crouch' || k.pettingIntensity > 0.55)
+        ) {
+          audio.playBellJingle();
+          state.bellCooldown = 1.4;
+        }
+
+        if (k.mouthTimer > 0) {
+          k.mouthTimer -= dt;
+          if (k.mouthTimer <= 0) {
+            k.mouthState = 'closed';
+          }
+        }
+
+        if (k.pounceTimer > 0) {
+          k.pounceTimer -= dt;
+          if (k.pounceTimer <= 0) {
+            k.pounceState = 'idle';
+            if (k.eyeState === 'annoyed') k.eyeState = 'normal';
+          }
+        } else if (k.pettingIntensity <= 0.05 && state.tool === 'hand' && k.eyeState === 'happy') {
+          k.eyeState = 'normal';
+        }
+
+        k.earTwitchL = Math.max(0, k.earTwitchL - dt * 4);
+        k.earTwitchR = Math.max(0, k.earTwitchR - dt * 4);
+        if (Math.random() < dt * 0.45) k.earTwitchL = 1;
+        if (Math.random() < dt * 0.45) k.earTwitchR = 1;
+
+        k.blinkTimer -= dt;
+        if (k.blinkTimer <= 0) {
+          if (!k.isBlinking) {
+            k.isBlinking = true;
+            k.blinkTimer = 0.13;
+          } else {
+            k.isBlinking = false;
+            k.blinkTimer = 2.2 + Math.random() * 3.5;
+          }
+        }
+
+        if ((state.tool === 'feather' || state.tool === 'laser') && state.pointer.active) {
+          const targetX = Math.max(80, Math.min(w - 80, state.pointer.x));
+          const targetY = Math.max(125, Math.min(h - 65, state.pointer.y + (state.tool === 'feather' ? 45 : 0)));
+          const dist = Math.hypot(targetX - k.x, targetY - k.y);
+
+          k.eyeState = 'wide';
+
+          if (dist > 65) {
+            const speed = (state.tool === 'laser' ? 230 : 175) * state.breed.energyBias;
+            const angle = Math.atan2(targetY - k.y, targetX - k.x);
+            k.x += Math.cos(angle) * speed * dt;
+            k.y += Math.sin(angle) * speed * dt;
+            k.facing = Math.cos(angle) >= 0 ? 1 : -1;
+            k.walkPhase += dt * 14;
+            k.pounceState = 'crouch';
+          } else if (dist <= 65 && k.pounceState !== 'swipe' && Math.random() < dt * 2.5) {
+            k.pounceState = 'swipe';
+            k.pounceTimer = 0.35;
+            audio.playScratch();
+            spawnParticles(state.pointer.x, state.pointer.y, 'sparkle', 5);
+            state.stats.mood += 1.5;
+            state.stats.energy = Math.max(5, state.stats.energy - 1);
+            updateStatsUI();
+          }
+        } else if (state.tool === 'yarn') {
+          const yBall = state.yarn;
+          yBall.vy += 420 * dt;
+          yBall.x += yBall.vx * dt;
+          yBall.y += yBall.vy * dt;
+          yBall.angle += yBall.vx * 0.03 * dt;
+
+          const floorY = h - 42;
+          if (yBall.y > floorY) {
+            yBall.y = floorY;
+            yBall.vy *= -0.68;
+            yBall.vx *= 0.88;
+          }
+          if (yBall.x < 35) {
+            yBall.x = 35;
+            yBall.vx *= -0.8;
+          } else if (yBall.x > w - 35) {
+            yBall.x = w - 35;
+            yBall.vx *= -0.8;
+          }
+
+          const distYarn = Math.hypot(yBall.x - k.x, yBall.y - (k.y + 15));
+          k.eyeState = 'wide';
+          if (distYarn > 58) {
+            const angle = Math.atan2(yBall.y - 15 - k.y, yBall.x - k.x);
+            k.x += Math.cos(angle) * 165 * state.breed.energyBias * dt;
+            k.y += Math.sin(angle) * 165 * state.breed.energyBias * dt;
+            k.facing = Math.cos(angle) >= 0 ? 1 : -1;
+            k.walkPhase += dt * 13;
+          } else if (k.pounceState !== 'swipe') {
+            k.pounceState = 'swipe';
+            k.pounceTimer = 0.32;
+            yBall.vx = (yBall.x >= k.x ? 1 : -1) * (190 + Math.random() * 140);
+            yBall.vy = -170 - Math.random() * 90;
+            audio.playScratch();
+            spawnParticles(yBall.x, yBall.y, 'sparkle', 4);
+            state.stats.mood += 2;
+            updateStatsUI();
+          }
+        } else if (state.tool === 'scratch') {
+          const dx = k.targetX - k.x;
+          const dy = k.targetY - k.y;
+          const d = Math.hypot(dx, dy);
+          if (d > 4) {
+            k.x += (dx / d) * 150 * dt;
+            k.y += (dy / d) * 150 * dt;
+            k.walkPhase += dt * 11;
+          }
+          state.scratchPost.shake = Math.max(0, state.scratchPost.shake - dt * 4);
+        } else {
+          const homeX = w * 0.5;
+          const homeY = h * 0.62;
+          const dx = homeX - k.x;
+          const dy = homeY - k.y;
+          if (Math.hypot(dx, dy) > 8) {
+            k.x += dx * 1.4 * dt;
+            k.y += dy * 1.4 * dt;
+            k.walkPhase += dt * 6;
+          }
+        }
+
+        for (let i = state.scratches.length - 1; i >= 0; i--) {
+          state.scratches[i].alpha -= dt * 0.045;
+          if (state.scratches[i].alpha <= 0) {
+            state.scratches.splice(i, 1);
+            if (state.scratches.length === 0) {
+              cleanScratchBtn.classList.add('hidden');
+              cleanScratchBtn.classList.remove('flex');
+            }
+          }
+        }
+
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.alpha -= dt * 1.05;
+          if (p.alpha <= 0) {
+            state.particles.splice(i, 1);
+          }
+        }
+      }
+
+      // ==========================================
+      // 8. VECTOR KITTEN & ACCESSORY RENDERER
+      // ==========================================
+      function drawKitten() {
+        const k = state.kitten;
+        const b = state.breed;
+        const breath = Math.sin(k.breathPhase) * 2.5;
+        const walkBounce = Math.abs(Math.sin(k.walkPhase)) * (b.bodyType === 'munchkin' ? 5.5 : 3.5);
+        const crouchOffset = k.pounceState === 'crouch' ? 10 : 0;
+
+        ctx.save();
+        ctx.translate(k.x, k.y - walkBounce + crouchOffset);
+
+        // Contact Shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+        ctx.beginPath();
+        ctx.ellipse(0, 56 + walkBounce - crouchOffset, b.bodyType === 'chubby' ? 68 : 56, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawTail(b, k);
+        drawPaws(b, k, true);
+        drawTorso(b, k, breath);
+        drawNeckAccessory(b, k, breath);
+        drawPaws(b, k, false);
+        drawHead(b, k, breath);
+
+        ctx.restore();
+      }
+
+      function drawNeckAccessory(b, k, breath) {
+        const neckAcc = state.equipped.neck;
+        if (!neckAcc) return;
+
+        const neckY = -16 + breath * 0.35;
+        const neckW = b.bodyType === 'chubby' ? 40 : 34;
+
+        ctx.save();
+        ctx.translate(k.headLeanX * 0.4, neckY);
+
+        if (neckAcc === 'bell_collar') {
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(0, -14, neckW, Math.PI * 0.22, Math.PI * 0.78);
+          ctx.stroke();
+
+          const bellSwing = Math.sin(k.tailPhase * 1.4) * 3;
+          ctx.fillStyle = '#FACC15';
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(bellSwing, 23, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#78350F';
+          ctx.beginPath();
+          ctx.arc(bellSwing, 25, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FEF9C3';
+          ctx.beginPath();
+          ctx.arc(bellSwing - 2.5, 20.5, 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (neckAcc === 'red_bow') {
+          ctx.strokeStyle = '#E11D48';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(0, -14, neckW * 0.96, Math.PI * 0.24, Math.PI * 0.76);
+          ctx.stroke();
+
+          ctx.fillStyle = '#F43F5E';
+          ctx.strokeStyle = '#9F1239';
+          ctx.lineWidth = 1.5;
+          [-1, 1].forEach((side) => {
+            ctx.beginPath();
+            ctx.moveTo(0, 20);
+            ctx.lineTo(side * 18, 11);
+            ctx.quadraticCurveTo(side * 22, 20, side * 18, 29);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          ctx.fillStyle = '#BE123C';
+          ctx.beginPath();
+          ctx.roundRect(-5, 15, 10, 10, 3);
+          ctx.fill();
+        } else if (neckAcc === 'scarf') {
+          ctx.strokeStyle = '#FF6B00';
+          ctx.lineWidth = 13;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(0, -14, neckW * 1.02, Math.PI * 0.2, Math.PI * 0.8);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#FEF3C7';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-14, 15);
+          ctx.lineTo(-12, 26);
+          ctx.moveTo(14, 15);
+          ctx.lineTo(12, 26);
+          ctx.stroke();
+
+          const flutter = Math.sin(k.breathPhase * 1.3) * 3;
+          ctx.fillStyle = '#FF6B00';
+          ctx.beginPath();
+          ctx.roundRect(10, 17, 13, 28 + flutter, 4);
+          ctx.fill();
+
+          ctx.fillStyle = '#FEF3C7';
+          ctx.fillRect(10, 35 + flutter, 13, 4);
+        } else if (neckAcc === 'bandana') {
+          ctx.fillStyle = '#0EA5E9';
+          ctx.strokeStyle = '#0369A1';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-neckW * 0.85, 10);
+          ctx.quadraticCurveTo(0, 18, neckW * 0.85, 10);
+          ctx.lineTo(0, 42);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(0, 25, 3.2, 0, Math.PI * 2);
+          ctx.arc(-3.5, 20.5, 1.4, 0, Math.PI * 2);
+          ctx.arc(0, 19.5, 1.4, 0, Math.PI * 2);
+          ctx.arc(3.5, 20.5, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawTail(b, k) {
+        const sway = Math.sin(k.tailPhase) * 26;
+        const tipX = -56 * k.facing + sway * 0.7;
+        const tipY = -28 + Math.cos(k.tailPhase * 0.8) * 12;
+
+        ctx.save();
+        ctx.lineCap = 'round';
+
+        const tailWidth = b.furLength === 'fluffy' ? 24 : b.furLength === 'plush' ? 18 : 13;
+        const tailColor = b.pattern === 'colorpoint' ? b.secondaryColor : b.baseColor;
+
+        ctx.strokeStyle = tailColor;
+        ctx.lineWidth = tailWidth;
+        ctx.beginPath();
+        ctx.moveTo(-22 * k.facing, 26);
+        ctx.quadraticCurveTo(-68 * k.facing, 12, tipX, tipY);
+        ctx.stroke();
+
+        if (b.pattern === 'bicolor_orange' || b.pattern === 'calico') {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = tailWidth * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(tipX - (tipX + 22 * k.facing) * 0.25, tipY - (tipY - 26) * 0.25);
+          ctx.lineTo(tipX, tipY);
+          ctx.stroke();
+        }
+
+        if (b.pattern === 'tabby' || b.pattern === 'bicolor_tabby') {
+          ctx.strokeStyle = b.secondaryColor;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-45 * k.facing + sway * 0.3, 4);
+          ctx.lineTo(-37 * k.facing + sway * 0.3, 12);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawTorso(b, k, breath) {
+        const bodyW = b.bodyType === 'chubby' ? 54 : b.bodyType === 'sleek' ? 42 : 47;
+        const bodyH = b.bodyType === 'munchkin' ? 46 : 52;
+
+        ctx.save();
+        ctx.fillStyle = b.baseColor;
+        ctx.beginPath();
+        ctx.ellipse(0, 12, bodyW + breath * 0.5, bodyH - breath * 0.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (b.furLength === 'fluffy') {
+          ctx.fillStyle = b.bellyColor;
+          for (let a = -0.8; a <= 0.8; a += 0.4) {
+            ctx.beginPath();
+            ctx.arc(Math.sin(a) * 32, -8 + Math.cos(a) * 14, 16, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (b.pattern === 'tuxedo' || b.pattern === 'bicolor_orange' || b.pattern === 'bicolor_tabby' || b.pattern === 'calico') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.ellipse(0, 16, bodyW * 0.58, bodyH * 0.72, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = b.bellyColor;
+          ctx.beginPath();
+          ctx.ellipse(0, 18, bodyW * 0.5, bodyH * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (b.pattern === 'calico') {
+          ctx.fillStyle = b.tertiaryColor;
+          ctx.beginPath();
+          ctx.arc(-28, 8, 17, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = b.secondaryColor;
+          ctx.beginPath();
+          ctx.arc(28, 14, 16, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (b.pattern === 'tabby' || b.pattern === 'bicolor_tabby') {
+          ctx.strokeStyle = b.secondaryColor;
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          [-1, 1].forEach((side) => {
+            ctx.beginPath();
+            ctx.moveTo(side * (bodyW - 4), 2);
+            ctx.lineTo(side * (bodyW - 16), 6);
+            ctx.moveTo(side * (bodyW - 2), 15);
+            ctx.lineTo(side * (bodyW - 15), 18);
+            ctx.stroke();
+          });
+        }
+        ctx.restore();
+      }
+
+      function drawPaws(b, k, isBack) {
+        const legLen = b.bodyType === 'munchkin' ? 8 : 18;
+        const pawColor =
+          b.pattern === 'colorpoint'
+            ? b.secondaryColor
+            : b.pattern === 'tuxedo' || b.pattern === 'bicolor_orange' || b.pattern === 'bicolor_tabby' || b.pattern === 'calico'
+            ? '#FFFFFF'
+            : b.baseColor;
+
+        ctx.save();
+        if (isBack) {
+          [-34, 34].forEach((px) => {
+            ctx.fillStyle = pawColor;
+            ctx.beginPath();
+            ctx.ellipse(px, 44 + legLen * 0.3, 14, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else {
+          [-20, 20].forEach((px, idx) => {
+            const isSwiping = k.pounceState === 'swipe' && idx === 1;
+            ctx.save();
+            if (isSwiping) {
+              ctx.translate(px + 18, 18);
+              ctx.rotate(-0.55);
+            } else {
+              ctx.translate(px, 38 + legLen * 0.45);
+            }
+
+            ctx.fillStyle = pawColor;
+            ctx.beginPath();
+            ctx.roundRect(-11, -12, 22, 22 + legLen * 0.3, 11);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(0,0,0,0.18)';
+            ctx.fillRect(-4, 4, 2, 5);
+            ctx.fillRect(3, 4, 2, 5);
+
+            if (isSwiping) {
+              ctx.strokeStyle = '#FFFFFF';
+              ctx.lineWidth = 2;
+              [-6, 0, 6].forEach((cx) => {
+                ctx.beginPath();
+                ctx.moveTo(cx, 10);
+                ctx.lineTo(cx, 18);
+                ctx.stroke();
+              });
+            }
+            ctx.restore();
+          });
+        }
+        ctx.restore();
+      }
+
+      function drawHead(b, k, breath) {
+        const headX = k.headLeanX;
+        const headY = -52 + breath * 0.4 + k.headLeanY;
+        const headRX = 48 * b.cheekChub;
+        const headRY = 41;
+
+        ctx.save();
+        ctx.translate(headX, headY);
+        ctx.rotate(k.headLeanX * 0.015);
+
+        // Ears
+        [-1, 1].forEach((side) => {
+          const twitch = side === -1 ? k.earTwitchL * -0.18 : k.earTwitchR * 0.18;
+          const earAnger = k.eyeState === 'annoyed' ? side * 0.28 : 0;
+
+          ctx.save();
+          ctx.translate(side * 28, -26);
+          ctx.rotate(side * 0.25 + twitch + earAnger);
+
+          ctx.fillStyle =
+            b.pattern === 'colorpoint'
+              ? b.secondaryColor
+              : b.pattern === 'calico' && side === 1
+              ? b.tertiaryColor
+              : b.baseColor;
+
+          ctx.beginPath();
+          ctx.moveTo(-16, 12);
+          ctx.quadraticCurveTo(-4, -26, 0, -28);
+          ctx.quadraticCurveTo(4, -26, 16, 12);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = b.earInner;
+          ctx.beginPath();
+          ctx.moveTo(-9, 8);
+          ctx.lineTo(0, -18);
+          ctx.lineTo(9, 8);
+          ctx.closePath();
+          ctx.fill();
+
+          if (b.furLength === 'fluffy') {
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-4, 4);
+            ctx.lineTo(-9, -6);
+            ctx.moveTo(4, 4);
+            ctx.lineTo(9, -6);
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        });
+
+        // Fluffy Cheek Tufts
+        if (b.furLength === 'fluffy') {
+          ctx.fillStyle = b.baseColor;
+          [-1, 1].forEach((side) => {
+            ctx.beginPath();
+            ctx.moveTo(side * (headRX - 4), 2);
+            ctx.lineTo(side * (headRX + 14), 10);
+            ctx.lineTo(side * (headRX - 2), 18);
+            ctx.lineTo(side * (headRX + 10), 25);
+            ctx.lineTo(side * (headRX - 8), 28);
+            ctx.closePath();
+            ctx.fill();
+          });
+        }
+
+        // Main Head
+        ctx.fillStyle = b.baseColor;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, headRX, headRY, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (b.pattern === 'colorpoint') {
+          ctx.fillStyle = b.secondaryColor;
+          ctx.beginPath();
+          ctx.ellipse(0, 5, 29, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.pattern === 'bicolor_orange' || b.pattern === 'bicolor_tabby' || b.pattern === 'tuxedo') {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(0, -10);
+          ctx.lineTo(-24, 24);
+          ctx.quadraticCurveTo(0, 38, 24, 24);
+          ctx.closePath();
+          ctx.fill();
+        } else if (b.pattern === 'calico') {
+          ctx.fillStyle = b.secondaryColor;
+          ctx.beginPath();
+          ctx.arc(-24, -14, 20, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = b.tertiaryColor;
+          ctx.beginPath();
+          ctx.arc(24, -12, 19, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (b.pattern === 'tabby' || b.pattern === 'bicolor_tabby') {
+          ctx.strokeStyle = b.secondaryColor;
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-13, -18);
+          ctx.lineTo(-7, -27);
+          ctx.lineTo(0, -20);
+          ctx.lineTo(7, -27);
+          ctx.lineTo(13, -18);
+          ctx.stroke();
+        }
+
+        drawEyes(b, k, headX, headY);
+
+        if (state.equipped.eyes === 'cool_glasses') {
+          drawEyewearAccessory();
+        }
+
+        if (k.blushAlpha > 0.02) {
+          ctx.fillStyle = `rgba(255, 107, 129, ${k.blushAlpha})`;
+          ctx.beginPath();
+          ctx.ellipse(-25, 11, 8, 4.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(25, 11, 8, 4.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = b.noseColor;
+        ctx.beginPath();
+        ctx.moveTo(-5, 8);
+        ctx.lineTo(5, 8);
+        ctx.lineTo(0, 14);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = b.id === 'hitam' || b.id === 'tuxedo' ? '#71717A' : '#3F3F46';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+
+        if (k.mouthState === 'meow') {
+          ctx.fillStyle = '#FB7185';
+          ctx.beginPath();
+          ctx.ellipse(0, 20, 6.5, 7.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(-10, 18);
+          ctx.quadraticCurveTo(-5, 23, 0, 17);
+          ctx.quadraticCurveTo(5, 23, 10, 18);
+          ctx.stroke();
+
+          if (k.mouthState === 'blep') {
+            ctx.fillStyle = '#FB7185';
+            ctx.beginPath();
+            ctx.roundRect(-4, 19, 8, 7, 4);
+            ctx.fill();
+          }
+        }
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 1.6;
+        [-1, 1].forEach((side) => {
+          ctx.beginPath();
+          ctx.moveTo(side * 24, 10);
+          ctx.lineTo(side * 54, 5);
+          ctx.moveTo(side * 25, 15);
+          ctx.lineTo(side * 56, 15);
+          ctx.moveTo(side * 23, 20);
+          ctx.lineTo(side * 52, 24);
+          ctx.stroke();
+        });
+
+        if (state.equipped.head) {
+          drawHeadAccessory(state.equipped.head);
+        }
+
+        ctx.restore();
+      }
+
+      function drawEyewearAccessory() {
+        ctx.save();
+        ctx.fillStyle = '#09090B';
+        ctx.strokeStyle = '#27272A';
+        ctx.lineWidth = 2.2;
+
+        ctx.beginPath();
+        ctx.moveTo(-7, -4);
+        ctx.lineTo(7, -4);
+        ctx.stroke();
+
+        [-19, 19].forEach((lx) => {
+          ctx.beginPath();
+          ctx.roundRect(lx - 13, -10, 26, 16, [4, 4, 9, 9]);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(lx - 7, -7);
+          ctx.lineTo(lx - 1, 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#27272A';
+        });
+        ctx.restore();
+      }
+
+      function drawHeadAccessory(headType) {
+        ctx.save();
+        ctx.translate(0, -39);
+
+        if (headType === 'crown') {
+          ctx.fillStyle = '#FACC15';
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-18, 4);
+          ctx.lineTo(-21, -16);
+          ctx.lineTo(-9, -6);
+          ctx.lineTo(0, -20);
+          ctx.lineTo(9, -6);
+          ctx.lineTo(21, -16);
+          ctx.lineTo(18, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath();
+          ctx.arc(0, -3, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (headType === 'chef_hat') {
+          ctx.fillStyle = '#F8FAFC';
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1.8;
+
+          ctx.beginPath();
+          ctx.roundRect(-20, -6, 40, 11, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(-13, -14, 11, 0, Math.PI * 2);
+          ctx.arc(0, -18, 13, 0, Math.PI * 2);
+          ctx.arc(13, -14, 11, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (headType === 'witch_hat') {
+          ctx.fillStyle = '#4C1D95';
+          ctx.strokeStyle = '#2E1065';
+          ctx.lineWidth = 1.8;
+
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 34, 8, -0.06, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-20, 1);
+          ctx.quadraticCurveTo(-6, -24, 14, -36);
+          ctx.quadraticCurveTo(12, -16, 20, 1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#FF6B00';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-18, -3);
+          ctx.lineTo(18, -3);
+          ctx.stroke();
+        } else if (headType === 'cowboy_hat') {
+          ctx.fillStyle = '#92400E';
+          ctx.strokeStyle = '#451A03';
+          ctx.lineWidth = 1.8;
+
+          ctx.beginPath();
+          ctx.ellipse(0, 1, 36, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-19, 0);
+          ctx.quadraticCurveTo(-15, -22, -6, -18);
+          ctx.quadraticCurveTo(0, -15, 6, -18);
+          ctx.quadraticCurveTo(15, -22, 19, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-18, -3);
+          ctx.lineTo(18, -3);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawEyes(b, k, headX, headY) {
+        let lookTargetX = state.pointer.x;
+        let lookTargetY = state.pointer.y;
+
+        if (state.tool === 'yarn') {
+          lookTargetX = state.yarn.x;
+          lookTargetY = state.yarn.y;
+        }
+
+        const dx = lookTargetX - (k.x + headX);
+        const dy = lookTargetY - (k.y + headY);
+        const dist = Math.hypot(dx, dy) || 1;
+        const maxOffset = 3.2;
+        const ox = state.pointer.active || state.tool === 'yarn' ? (dx / dist) * Math.min(maxOffset, dist * 0.03) : 0;
+        const oy = state.pointer.active || state.tool === 'yarn' ? (dy / dist) * Math.min(maxOffset, dist * 0.03) : 0;
+
+        [-1, 1].forEach((side) => {
+          const ex = side * 19;
+          const ey = -2;
+          const irisColor = side === -1 ? b.eyeColorL : b.eyeColorR;
+
+          if (k.isBlinking || k.eyeState === 'happy') {
+            ctx.strokeStyle = b.id === 'hitam' || b.id === 'tuxedo' ? '#F4F4F5' : '#18181B';
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(ex, ey + 2, 8.5, Math.PI * 1.15, Math.PI * 1.85);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = irisColor;
+            ctx.beginPath();
+            ctx.arc(ex, ey, 10.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#09090B';
+            ctx.beginPath();
+            if (k.eyeState === 'wide') {
+              ctx.arc(ex + ox, ey + oy, 6.8, 0, Math.PI * 2);
+            } else {
+              ctx.ellipse(ex + ox, ey + oy, 3.8, 7.2, 0, 0, Math.PI * 2);
+            }
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(ex + ox - 3, ey + oy - 3.2, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (k.eyeState === 'annoyed') {
+              ctx.strokeStyle = b.baseColor;
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(ex - side * 11, ey - 10);
+              ctx.lineTo(ex + side * 11, ey - 5);
+              ctx.stroke();
+            }
+          }
+        });
+      }
+
+      // ==========================================
+      // 9. TOYS, SCRATCHES & PARTICLE OVERLAYS
+      // ==========================================
+      function drawToysAndEffects() {
+        if (state.tool === 'scratch') {
+          const post = state.scratchPost;
+          const shakeX = post.shake > 0 ? Math.sin(post.shake * 45) * 4 : 0;
+
+          ctx.save();
+          ctx.translate(post.x + shakeX, post.y);
+
+          ctx.fillStyle = '#2E2E34';
+          ctx.beginPath();
+          ctx.roundRect(-45, 36, 90, 14, 6);
+          ctx.fill();
+
+          ctx.fillStyle = '#B47B44';
+          ctx.strokeStyle = '#784F28';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-24, -65, 48, 102, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(60, 35, 15, 0.35)';
+          ctx.lineWidth = 2;
+          for (let y = -55; y <= 28; y += 7) {
+            ctx.beginPath();
+            ctx.moveTo(-22, y);
+            ctx.lineTo(22, y);
+            ctx.stroke();
+          }
+
+          if (post.wear > 15) {
+            ctx.strokeStyle = '#F5DEB3';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < Math.min(12, post.wear / 8); i++) {
+              const wy = -35 + i * 5;
+              ctx.beginPath();
+              ctx.moveTo(-24, wy);
+              ctx.lineTo(-31 - (i % 3) * 3, wy + 4);
+              ctx.stroke();
+            }
+          }
+
+          ctx.restore();
+        }
+
+        if (state.tool === 'yarn') {
+          const y = state.yarn;
+          ctx.save();
+          ctx.translate(y.x, y.y);
+
+          ctx.strokeStyle = '#FF6B00';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, 10);
+          ctx.quadraticCurveTo(-35, 24, -65, 16);
+          ctx.stroke();
+
+          ctx.rotate(y.angle);
+          ctx.fillStyle = '#FF6B00';
+          ctx.beginPath();
+          ctx.arc(0, 0, y.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#C2410C';
+          ctx.lineWidth = 2.2;
+          for (let a = 0; a < Math.PI; a += Math.PI / 4) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, y.radius * 0.9, y.radius * 0.45, a, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        if (state.pointer.active) {
+          if (state.tool === 'feather') {
+            const px = state.pointer.x;
+            const py = state.pointer.y;
+            ctx.save();
+            ctx.strokeStyle = '#A1A1AA';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(px + 95, py - 95);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            const colors = ['#FF6B00', '#38BDF8', '#FACC15'];
+            colors.forEach((col, i) => {
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(-0.4 + i * 0.35 + Math.sin(performance.now() * 0.01) * 0.12);
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.ellipse(0, 18, 7, 20, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+            ctx.restore();
+          } else if (state.tool === 'laser') {
+            const px = state.pointer.x;
+            const py = state.pointer.y;
+            ctx.save();
+            const grad = ctx.createRadialGradient(px, py, 1, px, py, 18);
+            grad.addColorStop(0, '#FFFFFF');
+            grad.addColorStop(0.3, '#EF4444');
+            grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(px, py, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        state.scratches.forEach((s) => {
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.angle);
+          ctx.strokeStyle = `rgba(244, 244, 245, ${s.alpha * 0.85})`;
+          ctx.lineCap = 'round';
+
+          [-14, 0, 14].forEach((offset, idx) => {
+            const len = s.length * (idx === 1 ? 1.15 : 0.92);
+            ctx.lineWidth = idx === 1 ? 3.5 : 2.6;
+            ctx.beginPath();
+            ctx.moveTo(offset, -len * 0.5);
+            ctx.quadraticCurveTo(offset + 5, 0, offset - 2, len * 0.5);
+            ctx.stroke();
+          });
+          ctx.restore();
+        });
+
+        state.particles.forEach((p) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+
+          if (p.type === 'heart') {
+            ctx.fillStyle = '#FB7185';
+            const s = p.size * 0.6;
+            ctx.beginPath();
+            ctx.moveTo(0, s);
+            ctx.bezierCurveTo(-s * 1.5, -s * 0.5, -s * 0.5, -s * 1.6, 0, -s * 0.5);
+            ctx.bezierCurveTo(s * 0.5, -s * 1.6, s * 1.5, -s * 0.5, 0, s);
+            ctx.fill();
+          } else if (p.type === 'sparkle') {
+            ctx.fillStyle = '#FACC15';
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'note') {
+            ctx.fillStyle = '#FF6B00';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText('♪', -5, 5);
+          } else if (p.type === 'cardboard') {
+            ctx.fillStyle = '#D99B52';
+            ctx.rotate(p.rotation);
+            ctx.fillRect(-4, -2, 8, 4);
+          }
+
+          ctx.restore();
+        });
+      }
+
+      // ==========================================
+      // 10. MAIN ANIMATION LOOP & BOOTSTRAP
+      // ==========================================
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        const w = state.stageW;
+        const h = state.stageH;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const floorY = h * 0.72;
+        const spot = ctx.createRadialGradient(w * 0.5, floorY, 20, w * 0.5, floorY, w * 0.55);
+        spot.addColorStop(0, 'rgba(255, 107, 0, 0.08)');
+        spot.addColorStop(1, 'rgba(18, 18, 20, 0)');
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, w, h);
+
+        updateSimulation(dt);
+        drawKitten();
+        drawToysAndEffects();
+
+        requestAnimationFrame(animate);
+      }
+
+      // Initialize immediately on DOM ready
+      resizeCanvas();
+      renderBreedBar();
+      selectBreed(BREEDS[0], false);
+      updateStatsUI();
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
